@@ -82,7 +82,7 @@ html{scroll-padding-top:82px}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<noscript><style>.hero3d{height:auto}.stage{position:relative;height:auto;min-height:100vh}#scene,.hud,.ticks{display:none}.chapter:not(:first-child){display:none}</style></noscript>
+<noscript><style>.gate{display:none!important}.hero3d{height:auto}.stage{position:relative;height:auto;min-height:100vh}#scene,.hud,.ticks{display:none}.chapter:not(:first-child){display:none}</style></noscript>
 <style>
 /* ===== mobile polish (no visual redesign) ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -118,9 +118,53 @@ img,canvas,svg,video{max-width:100%}
 .snd.on .x{display:none}
 @media(max-width:760px){.snd{left:auto;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:40px;height:40px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* ===== dark, editorial restyle ===== */
+:root{--muted:#8d8f84;--line:rgba(243,241,235,.16)}
+body{background:#10110e;color:#f3f1eb}
+::selection{background:#d5ff48;color:#171816}
+h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.03em;font-size:1.1em;line-height:.85}
+.topbar.solid{background:rgba(16,17,14,.8);color:#f3f1eb}
+.topbar.solid .nav{border-color:rgba(243,241,235,.14)}
+.topbar.solid .logo span{color:#d5ff48}
+.topbar.solid .navcta{background:#d5ff48;color:#171816}
+.marquee{border-block:1px solid rgba(243,241,235,.14)}
+.service p{color:#9a9c90}
+@media(hover:hover){.service:hover,.service:hover p,.service:hover .num{color:#171816}}
+@media(hover:none){.service:hover{background:transparent}}
+.about-band{color:#171816}
+.navlinks{margin-left:36px}
+.navr{display:flex;align-items:center;gap:14px;margin-left:auto;margin-right:16px}
+#chapNo{opacity:.6}
+.idx{font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid rgba(243,241,235,.32);color:inherit;padding:10px 16px;border-radius:99px;cursor:pointer;transition:background .25s,color .25s}
+.idx:hover{background:#d5ff48;color:#171816;border-color:#d5ff48}
+@media(max-width:430px){#chapNo,.navcta{display:none}.navr{margin-right:0}}
+
+.index{position:fixed;inset:0;z-index:90;background:rgba(8,9,7,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#f3f1eb;display:flex;flex-direction:column;justify-content:center;padding:90px max(24px,6vw) 40px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;overflow-y:auto}
+.index.open{opacity:1;visibility:visible}
+.index .x{position:absolute;top:22px;right:max(24px,6vw);font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid rgba(243,241,235,.32);color:inherit;padding:10px 16px;border-radius:99px;cursor:pointer}
+.index ol{list-style:none;margin:0;padding:0;max-width:900px}
+.index li button,.index li a{display:flex;align-items:baseline;gap:18px;width:100%;background:none;border:0;border-bottom:1px solid rgba(243,241,235,.12);color:inherit;text-align:left;padding:13px 0;font:800 clamp(24px,5vw,46px)/1.05 Manrope,Arial,sans-serif;letter-spacing:-.05em;cursor:pointer;transition:color .25s,padding .25s}
+.index li span{font:11px 'DM Mono',monospace;letter-spacing:.12em;color:#8d8f84;letter-spacing:.1em;min-width:26px}
+.index li button:hover,.index li a:hover{color:#d5ff48;padding-left:10px}
+body.lock{overflow:hidden}
+
+.gate{position:fixed;inset:0;z-index:100;background:#0a0b09;color:#f3f1eb;display:grid;place-items:center;text-align:center;transition:opacity .8s,visibility .8s}
+.gate.off{opacity:0;visibility:hidden}
+.gate-in{padding:24px}
+.gate .mono{color:#8d8f84}
+.gate-n{font:800 clamp(72px,20vw,200px)/1 Manrope,Arial,sans-serif;letter-spacing:-.08em;margin:18px 0 8px;font-variant-numeric:tabular-nums}
+.gate-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;opacity:0;visibility:hidden;transition:opacity .5s}
+.gate-b.show{opacity:1;visibility:visible}
+.gate-b button{font:700 12px Manrope,Arial,sans-serif;background:#d5ff48;color:#171816;border:0;border-radius:3px;padding:17px 24px;cursor:pointer;min-height:52px}
+.gate-b button.alt{background:transparent;color:#f3f1eb;border:1px solid rgba(243,241,235,.32)}
+</style>
 </head>
 <body>
-<div class="topbar" id="topbar"><header class="wrap nav"><a class="logo" href="#top">Kreative Agency<span>/</span></a><nav class="navlinks"><a href="#services">SERVICES</a></nav><a class="navcta" href="#contact">LET'S TALK ↗</a></header></div>
+<div class="topbar" id="topbar"><header class="wrap nav"><a class="logo" href="#top">Kreative Agency<span>/</span></a><nav class="navlinks"><a href="#services">SERVICES</a></nav><div class="navr"><span class="mono" id="chapNo">01/04</span><button class="idx" id="idxBtn" type="button" aria-haspopup="dialog" aria-expanded="false">Index</button></div><a class="navcta" href="#contact">LET'S TALK ↗</a></header></div>
+<div class="index" id="index" role="dialog" aria-label="Index" aria-hidden="true"><button class="x" id="idxX" type="button" aria-label="Close index">Close ✕</button><ol id="idxList"></ol></div>
+<div class="gate" id="gate"><div class="gate-in"><div class="mono">Kreative Agency · Bengaluru</div><div class="gate-n" id="gateN">000</div><div class="mono" id="gateT">Preparing the studio</div><div class="gate-b" id="gateB"><button id="gS" type="button">Enter with sound</button><button id="gM" type="button" class="alt">Enter muted</button></div></div></div>
 <main id="top">
 <section class="hero3d" id="hero3d" aria-label="Introduction">
   <div class="stage">
@@ -132,7 +176,7 @@ img,canvas,svg,video{max-width:100%}
     <div class="chapters">
       <article class="chapter left on" data-from="-1" data-to="0.12" data-focus="0" data-label="Intro">
         <div class="wrap"><div class="copy">
-          <h1>Brands with a point of view.</h1>
+          <h1>Brands with a <em>point of view.</em></h1>
           <p>Social, design, motion, 3D and web, made by one studio as one connected idea.</p>
           <a class="btn" href="#contact">START A PROJECT ↗</a>
         </div></div>
@@ -141,7 +185,7 @@ img,canvas,svg,video{max-width:100%}
       <article class="chapter left" data-from="0.15" data-to="0.29" data-focus="0.22" data-label="Social media marketing">
         <div class="wrap"><div class="copy">
           <div class="mono tag">01 / 05</div>
-          <h2>Social that connects.</h2>
+          <h2>Social that <em>connects.</em></h2>
           <p>Content strategy, monthly calendars, platform management and campaigns that build a real audience.</p>
         </div></div>
       </article>
@@ -149,7 +193,7 @@ img,canvas,svg,video{max-width:100%}
       <article class="chapter right" data-from="0.31" data-to="0.45" data-focus="0.38" data-label="Graphic design and branding">
         <div class="wrap"><div class="copy">
           <div class="mono tag">02 / 05</div>
-          <h2>Design that works.</h2>
+          <h2>Design that <em>works.</em></h2>
           <p>Visual identities, campaign creatives, brochures, packaging and scroll-stopping content.</p>
         </div></div>
       </article>
@@ -157,7 +201,7 @@ img,canvas,svg,video{max-width:100%}
       <article class="chapter left" data-from="0.47" data-to="0.61" data-focus="0.54" data-label="Video editing">
         <div class="wrap"><div class="copy">
           <div class="mono tag">03 / 05</div>
-          <h2>Motion that moves.</h2>
+          <h2>Motion that <em>moves.</em></h2>
           <p>Reels, ads, promos, explainers and motion graphics made to hold attention.</p>
         </div></div>
       </article>
@@ -165,7 +209,7 @@ img,canvas,svg,video{max-width:100%}
       <article class="chapter right" data-from="0.63" data-to="0.77" data-focus="0.70" data-label="3D design and visualisation">
         <div class="wrap"><div class="copy">
           <div class="mono tag">04 / 05</div>
-          <h2>Ideas with depth.</h2>
+          <h2>Ideas with <em>depth.</em></h2>
           <p>Product renders, architectural visuals, 3D animations and ideas brought to life.</p>
         </div></div>
       </article>
@@ -173,14 +217,14 @@ img,canvas,svg,video{max-width:100%}
       <article class="chapter left" data-from="0.78" data-to="0.92" data-focus="0.85" data-label="Website design">
         <div class="wrap"><div class="copy">
           <div class="mono tag">05 / 05</div>
-          <h2>Digital that delivers.</h2>
+          <h2>Digital that <em>delivers.</em></h2>
           <p>Modern, responsive websites designed to communicate clearly and convert visitors.</p>
         </div></div>
       </article>
 
       <article class="chapter center" data-from="0.93" data-to="2" data-focus="1" data-label="Start a project">
         <div class="wrap"><div class="copy">
-          <h2>Let's make something worth looking at.</h2>
+          <h2>Let's make something <em>worth looking at.</em></h2>
           <p>Tell us what you're building and we'll work out the right next step together.</p>
           <a class="round-link" href="#contact">START<br>A PROJECT ↗</a>
         </div></div>
@@ -198,10 +242,10 @@ img,canvas,svg,video{max-width:100%}
   </div>
 </section>
 <div class="marquee"><span>BRANDS WITH A POINT OF VIEW ✳ SOCIAL THAT CONNECTS ✳ DESIGN THAT WORKS ✳ MOTION THAT MOVES ✳ DIGITAL THAT DELIVERS ✳ &nbsp; BRANDS WITH A POINT OF VIEW ✳ SOCIAL THAT CONNECTS ✳ DESIGN THAT WORKS ✳ MOTION THAT MOVES ✳ DIGITAL THAT DELIVERS ✳ &nbsp;</span></div>
-<section class="wrap section" id="services"><div class="section-head"><div><div class="mono">01 / WHAT WE DO</div><h2>One studio.<br>Many ways to grow.</h2></div><p>From the first idea to the final pixel, we create connected brand experiences across every touchpoint.</p></div><div class="services"><article class="service"><span class="mono num">01 / SOCIAL</span><div><h3>Social Media Marketing</h3><p>Content strategy, monthly calendars, platform management and campaigns that build a real audience.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">02 / DESIGN</span><div><h3>Graphic Design & Branding</h3><p>Visual identities, campaign creatives, brochures, packaging and scroll-stopping content.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">03 / MOTION</span><div><h3>Video Editing</h3><p>Reels, ads, promos, explainers and motion graphics made to hold attention.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">04 / 3D</span><div><h3>3D Design & Visualisation</h3><p>Product renders, architectural visuals, 3D animations and ideas brought to life.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">05 / DIGITAL</span><div><h3>Website Design</h3><p>Modern, responsive websites designed to communicate clearly and convert visitors.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">06 / CONNECT</span><div><h3>Creative Partnerships</h3><p>A flexible creative team for businesses that need consistent, thoughtful execution.</p></div><span class="arrow">↗</span></article></div></section>
-<section class="about-band"><div class="wrap"><div class="mono">A LITTLE ABOUT THE STUDIO</div><h2>We don't just make things look good. We make them mean something.</h2><p>We partner with startups, local businesses and growing brands to turn good ideas into clear, compelling creative work.</p></div></section>
-<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="mono">02 / START A PROJECT</div><h2>Have a good<br>one in mind?</h2><p>Tell us what you're building. We'll get back to you and figure out the right next step together.</p><p class="mono">BENGALURU, INDIA · WORKING EVERYWHERE</p></div><form id="leadForm"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email address" required><input name="business" placeholder="Business / brand name"><select name="service"><option value="">What do you need help with?</option><option>Social media marketing</option><option>Graphic design & branding</option><option>Video editing</option><option>3D design</option><option>Website design</option><option>Multiple services</option></select><textarea name="message" placeholder="A little about your project..."></textarea><button class="submit" type="submit">SEND PROJECT ENQUIRY ↗</button><small id="formNote" class="mono" style="color:#a6a89c">Your enquiry opens in WhatsApp with the message ready to send.</small></form></div></section></main>
-<footer class="footer"><div class="wrap footer-inner"><span><strong>FORM/</strong> · CREATIVE & DIGITAL</span><span>DESIGN WITH INTENT. CREATE WITH IMPACT.</span><span>© <span id="year"></span> · ALL RIGHTS RESERVED</span></div></footer>
+<section class="wrap section" id="services"><div class="section-head"><div><div class="mono">01 / WHAT WE DO</div><h2>One studio.<br>Many ways to <em>grow.</em></h2></div><p>From the first idea to the final pixel, we create connected brand experiences across every touchpoint.</p></div><div class="services"><article class="service"><span class="mono num">01 / SOCIAL</span><div><h3>Social Media Marketing</h3><p>Content strategy, monthly calendars, platform management and campaigns that build a real audience.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">02 / DESIGN</span><div><h3>Graphic Design & Branding</h3><p>Visual identities, campaign creatives, brochures, packaging and scroll-stopping content.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">03 / MOTION</span><div><h3>Video Editing</h3><p>Reels, ads, promos, explainers and motion graphics made to hold attention.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">04 / 3D</span><div><h3>3D Design & Visualisation</h3><p>Product renders, architectural visuals, 3D animations and ideas brought to life.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">05 / DIGITAL</span><div><h3>Website Design</h3><p>Modern, responsive websites designed to communicate clearly and convert visitors.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">06 / CONNECT</span><div><h3>Creative Partnerships</h3><p>A flexible creative team for businesses that need consistent, thoughtful execution.</p></div><span class="arrow">↗</span></article></div></section>
+<section class="about-band" id="about"><div class="wrap"><div class="mono">A LITTLE ABOUT THE STUDIO</div><h2>We don't just make things look good. We make them <em>mean something.</em></h2><p>We partner with startups, local businesses and growing brands to turn good ideas into clear, compelling creative work.</p></div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="mono"><span class="dot" style="display:inline-block;margin-right:8px"></span>OPEN FOR NEW WORK · 2026</div><h2>Have a good<br><em>one</em> in mind?</h2><p>Tell us what you're building. We'll get back to you and figure out the right next step together.</p><p class="mono">BENGALURU, INDIA · WORKING EVERYWHERE</p></div><form id="leadForm"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email address" required><input name="business" placeholder="Business / brand name"><select name="service"><option value="">What do you need help with?</option><option>Social media marketing</option><option>Graphic design & branding</option><option>Video editing</option><option>3D design</option><option>Website design</option><option>Multiple services</option></select><textarea name="message" placeholder="A little about your project..."></textarea><button class="submit" type="submit">SEND PROJECT ENQUIRY ↗</button><small id="formNote" class="mono" style="color:#a6a89c">Your enquiry opens in WhatsApp with the message ready to send.</small></form></div></section></main>
+<footer class="footer"><div class="wrap footer-inner"><span><strong>FORM/</strong> · CREATIVE & DIGITAL</span><span>DESIGN WITH INTENT. CREATE WITH IMPACT.</span><span>© <span id="year"></span> · ALL RIGHTS RESERVED · <a href="#top" style="color:#d5ff48">BEGIN AGAIN ↑</a></span></div></footer>
 <button class="snd" id="sndBtn" type="button" aria-label="Turn scroll sound on" aria-pressed="false" title="Scroll sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 5 6M21 9l-5 6"/></svg></button>
 <script>
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.section,.service,.step,.project,.about-band').forEach(el=>{el.classList.add('reveal');observer.observe(el)});document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('leadForm').addEventListener('submit',function(e){
@@ -260,12 +304,51 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
     src.connect(filt);filt.connect(whoosh);whoosh.connect(master);src.start();
     return true;
   }
+
+  /* ===== background music, reacts to scroll =====
+     Original ambient pads made in the browser. Scrolling opens the filter (brighter deeper into the page),
+     swells the volume with your scroll speed, and moves the harmony forward as you travel down the page.
+     To use your own licensed track instead, set MUSIC_URL below, e.g. './assets/music.mp3' */
+  var MUSIC_URL='';
+  var CHORDS=[[110,220,261.63,329.63],[87.31,174.61,220,261.63],[130.81,196,261.63,329.63],[98,196,246.94,293.66]];
+  var mF=null,mG=null,chordI=0,chordT=0,accum=0,musicOn=false;
+  function prog(){var h=document.documentElement.scrollHeight-innerHeight;return h>0?Math.min(1,Math.max(0,scrollY/h)):0}
+  function pad(fr,t,dur){
+    fr.forEach(function(f,i){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type=i?'triangle':'sine';o.frequency.value=f;o.detune.value=i%2?6:-6;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(i?.05:.09,t+1.8);g.gain.setTargetAtTime(0,t+dur-.5,1);
+      o.connect(g);g.connect(mF);o.start(t);o.stop(t+dur+5);
+    });
+  }
+  function nextChord(){
+    if(!ctx||ctx.state!=='running')return;
+    pad(CHORDS[chordI%CHORDS.length],ctx.currentTime,8);chordI++;chordT=performance.now();accum=0;
+  }
+  function startMusic(){
+    if(musicOn||!ctx)return;musicOn=true;
+    mF=ctx.createBiquadFilter();mF.type='lowpass';mF.frequency.value=400;mF.Q.value=.5;
+    mG=ctx.createGain();mG.gain.value=.5;mF.connect(mG);mG.connect(master);
+    if(MUSIC_URL){
+      var a=new Audio(MUSIC_URL);a.loop=true;a.crossOrigin='anonymous';
+      try{ctx.createMediaElementSource(a).connect(mF)}catch(e){}
+      a.play().catch(function(){});
+    }else{nextChord();setInterval(nextChord,8000)}
+  }
+  var music={
+    scroll:function(d){accum+=d;if(!MUSIC_URL&&accum>innerHeight*1.5&&performance.now()-chordT>2500)nextChord()},
+    react:function(){
+      if(!mF)return;var t=ctx.currentTime;
+      mF.frequency.setTargetAtTime(350+prog()*1500+gainNow*2300,t,.15);
+      mG.gain.setTargetAtTime(.5+gainNow*.5,t,.2);
+    }
+  };
   function unlock(){
     if(!build())return;
     var p=ctx.resume&&ctx.resume();
     var done=function(){
       if(ctx.state==='running'){
-        unlocked=true;paint();
+        unlocked=true;paint();startMusic();
         ['pointerdown','touchend','click','keydown'].forEach(function(ev){document.removeEventListener(ev,unlock,true)});
       }
     };
@@ -283,14 +366,14 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
       whoosh.gain.setTargetAtTime(Math.pow(gainNow,.8)*.16,t,.05);
       filt.frequency.setTargetAtTime(260+gainNow*1900,t,.08);
     }
-    if(vel>.01||gainNow>.01)raf=requestAnimationFrame(tick);
+    music.react();if(vel>.01||gainNow>.01)raf=requestAnimationFrame(tick);
     else if(whoosh)whoosh.gain.setTargetAtTime(0,ctx.currentTime,.05);
   }
   addEventListener('scroll',function(){
     var now=performance.now(),y=window.scrollY,dt=Math.max(8,now-lastT);
     var v=Math.abs(y-lastY)/dt;                       // px per ms
     vel=Math.max(vel*.6,Math.min(6,v));
-    lastY=y;lastT=now;
+    music.scroll(Math.abs(y-lastY));lastY=y;lastT=now;
     if(!raf&&wantOn&&unlocked)raf=requestAnimationFrame(tick);
   },{passive:true});
 
@@ -305,7 +388,50 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
     if(!ctx)return;
     if(document.hidden)ctx.suspend();else if(unlocked)ctx.resume();
   });
+  window.kSound=function(on){wantOn=on;try{localStorage.setItem('kreativeSound',on?'on':'off')}catch(e){}if(master)master.gain.value=on?1:0;unlock();paint()};
   paint();
+})();
+</script>
+<script>
+/* gate, index menu, section counter */
+(function(){
+  var $=function(i){return document.getElementById(i)},body=document.body,gate=$('gate'),n=$('gateN'),b=$('gateB'),t0=performance.now();
+  body.classList.add('lock');
+  (function step(){
+    var e=performance.now()-t0,p=Math.min(100,Math.round(100*(1-Math.pow(1-Math.min(1,e/1700),3))));
+    n.textContent=String(p).padStart(3,'0');
+    if(p<100||(!window.__formHero&&e<6000)){requestAnimationFrame(step);return}
+    $('gateT').textContent='Ready';b.classList.add('show');
+  })();
+  function enter(snd){
+    if(window.kSound)window.kSound(snd);
+    gate.classList.add('off');body.classList.remove('lock');window.scrollTo(0,0);
+  }
+  $('gS').addEventListener('click',function(){enter(true)});
+  $('gM').addEventListener('click',function(){enter(false)});
+
+  var idx=$('index'),list=$('idxList'),btn=$('idxBtn');
+  function open(v){idx.classList.toggle('open',v);idx.setAttribute('aria-hidden',v?'false':'true');btn.setAttribute('aria-expanded',v?'true':'false');body.classList.toggle('lock',v)}
+  var items=[].slice.call(document.querySelectorAll('.chapter')).slice(0,6).map(function(c,i){return{t:c.dataset.label,tick:i}});
+  items.push({t:'What we do',h:'#services'},{t:'About',h:'#about'},{t:'Start a project',h:'#contact'});
+  items.forEach(function(it,i){
+    var li=document.createElement('li'),el=document.createElement(it.h?'a':'button'),sp=document.createElement('span');
+    sp.textContent=('0'+(i+1)).slice(-2);el.appendChild(sp);el.appendChild(document.createTextNode(it.t));
+    if(it.h)el.href=it.h;else el.type='button';
+    el.addEventListener('click',function(){
+      open(false);
+      if(it.h)return;
+      setTimeout(function(){var k=document.querySelectorAll('#ticks button')[it.tick];if(k)k.click();else window.scrollTo({top:0,behavior:'smooth'})},60);
+    });
+    li.appendChild(el);list.appendChild(li);
+  });
+  btn.addEventListener('click',function(){open(true)});
+  $('idxX').addEventListener('click',function(){open(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
+
+  var secs=[$('hero3d'),$('services'),$('about'),$('contact')],no=$('chapNo');
+  function count(){var c=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.5)c=i});no.textContent='0'+(c+1)+'/0'+secs.length}
+  addEventListener('scroll',count,{passive:true});addEventListener('resize',count);count();
 })();
 </script>
 <script type="module">
