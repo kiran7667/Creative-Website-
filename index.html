@@ -83,6 +83,41 @@ html{scroll-padding-top:82px}
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <noscript><style>.hero3d{height:auto}.stage{position:relative;height:auto;min-height:100vh}#scene,.hud,.ticks{display:none}.chapter:not(:first-child){display:none}</style></noscript>
+<style>
+/* ===== mobile polish (no visual redesign) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+a,button,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img,canvas,svg,video{max-width:100%}
+@media(max-width:760px){
+  .contact input,.contact textarea,.contact select{font-size:16px;border-radius:0;-webkit-appearance:none;appearance:none}   /* 16px stops iOS zooming into fields */
+  .contact select{background-image:linear-gradient(45deg,transparent 50%,#a6a89c 50%),linear-gradient(135deg,#a6a89c 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px}
+  .submit{min-height:54px;width:100%}
+  .navcta{white-space:nowrap}
+  .art-two:after{font-size:clamp(54px,18vw,90px)}
+  .project-info{padding:18px}
+  .footer-inner{gap:10px;line-height:1.6}
+  .contact h2{font-size:clamp(44px,13vw,64px)}
+  .service:hover{background:transparent}
+  @media(hover:hover){.service:hover{background:var(--lime)}}
+}
+@media(max-width:430px){
+  .logo{font-size:19px;letter-spacing:-1.2px}
+  .navcta{padding:11px 14px;font-size:11px}
+  .round-link{width:84px;height:84px;font-size:11px}
+}
+@media(max-width:350px){.logo{font-size:16px}.navcta{padding:10px 11px;font-size:10px}}
+
+/* ===== sound toggle ===== */
+.snd{position:fixed;left:18px;bottom:56px;z-index:70;width:42px;height:42px;border-radius:50%;border:1px solid rgba(243,241,235,.28);background:rgba(23,24,22,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f3f1eb;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .25s,color .25s,transform .25s}
+.snd:hover{background:#d5ff48;color:#171816}
+.snd:focus-visible{outline:2px solid #d5ff48;outline-offset:3px}
+.snd svg{width:18px;height:18px;display:block}
+.snd .w{display:none}
+.snd.on .w{display:inline}
+.snd.on .x{display:none}
+@media(max-width:760px){.snd{left:auto;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:40px;height:40px}}
+</style>
 </head>
 <body>
 <div class="topbar" id="topbar"><header class="wrap nav"><a class="logo" href="#top">Kreative Agency<span>/</span></a><nav class="navlinks"><a href="#services">SERVICES</a></nav><a class="navcta" href="#contact">LET'S TALK ↗</a></header></div>
@@ -165,10 +200,28 @@ html{scroll-padding-top:82px}
 <div class="marquee"><span>BRANDS WITH A POINT OF VIEW ✳ SOCIAL THAT CONNECTS ✳ DESIGN THAT WORKS ✳ MOTION THAT MOVES ✳ DIGITAL THAT DELIVERS ✳ &nbsp; BRANDS WITH A POINT OF VIEW ✳ SOCIAL THAT CONNECTS ✳ DESIGN THAT WORKS ✳ MOTION THAT MOVES ✳ DIGITAL THAT DELIVERS ✳ &nbsp;</span></div>
 <section class="wrap section" id="services"><div class="section-head"><div><div class="mono">01 / WHAT WE DO</div><h2>One studio.<br>Many ways to grow.</h2></div><p>From the first idea to the final pixel, we create connected brand experiences across every touchpoint.</p></div><div class="services"><article class="service"><span class="mono num">01 / SOCIAL</span><div><h3>Social Media Marketing</h3><p>Content strategy, monthly calendars, platform management and campaigns that build a real audience.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">02 / DESIGN</span><div><h3>Graphic Design & Branding</h3><p>Visual identities, campaign creatives, brochures, packaging and scroll-stopping content.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">03 / MOTION</span><div><h3>Video Editing</h3><p>Reels, ads, promos, explainers and motion graphics made to hold attention.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">04 / 3D</span><div><h3>3D Design & Visualisation</h3><p>Product renders, architectural visuals, 3D animations and ideas brought to life.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">05 / DIGITAL</span><div><h3>Website Design</h3><p>Modern, responsive websites designed to communicate clearly and convert visitors.</p></div><span class="arrow">↗</span></article><article class="service"><span class="mono num">06 / CONNECT</span><div><h3>Creative Partnerships</h3><p>A flexible creative team for businesses that need consistent, thoughtful execution.</p></div><span class="arrow">↗</span></article></div></section>
 <section class="about-band"><div class="wrap"><div class="mono">A LITTLE ABOUT THE STUDIO</div><h2>We don't just make things look good. We make them mean something.</h2><p>We partner with startups, local businesses and growing brands to turn good ideas into clear, compelling creative work.</p></div></section>
-<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="mono">02 / START A PROJECT</div><h2>Have a good<br>one in mind?</h2><p>Tell us what you're building. We'll get back to you and figure out the right next step together.</p><p class="mono">BENGALURU, INDIA · WORKING EVERYWHERE</p></div><form id="leadForm"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email address" required><input name="business" placeholder="Business / brand name"><select name="service"><option value="">What do you need help with?</option><option>Social media marketing</option><option>Graphic design & branding</option><option>Video editing</option><option>3D design</option><option>Website design</option><option>Multiple services</option></select><textarea name="message" placeholder="A little about your project..."></textarea><button class="submit" type="submit">SEND PROJECT ENQUIRY ↗</button><small id="formNote" class="mono" style="color:#a6a89c">Demo form — connect your email or WhatsApp before publishing.</small></form></div></section></main>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="mono">02 / START A PROJECT</div><h2>Have a good<br>one in mind?</h2><p>Tell us what you're building. We'll get back to you and figure out the right next step together.</p><p class="mono">BENGALURU, INDIA · WORKING EVERYWHERE</p></div><form id="leadForm"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email address" required><input name="business" placeholder="Business / brand name"><select name="service"><option value="">What do you need help with?</option><option>Social media marketing</option><option>Graphic design & branding</option><option>Video editing</option><option>3D design</option><option>Website design</option><option>Multiple services</option></select><textarea name="message" placeholder="A little about your project..."></textarea><button class="submit" type="submit">SEND PROJECT ENQUIRY ↗</button><small id="formNote" class="mono" style="color:#a6a89c">Your enquiry opens in WhatsApp with the message ready to send.</small></form></div></section></main>
 <footer class="footer"><div class="wrap footer-inner"><span><strong>FORM/</strong> · CREATIVE & DIGITAL</span><span>DESIGN WITH INTENT. CREATE WITH IMPACT.</span><span>© <span id="year"></span> · ALL RIGHTS RESERVED</span></div></footer>
+<button class="snd" id="sndBtn" type="button" aria-label="Turn scroll sound on" aria-pressed="false" title="Scroll sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 5 6M21 9l-5 6"/></svg></button>
 <script>
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.section,.service,.step,.project,.about-band').forEach(el=>{el.classList.add('reveal');observer.observe(el)});document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const subject=encodeURIComponent('New project enquiry — '+(d.get('name')||''));const body=encodeURIComponent([...d.entries()].map(([k,v])=>k+': '+v).join('\n'));document.getElementById('formNote').textContent='Your email app will open with the enquiry. Set your studio email in the form script before launch.';window.location.href='mailto:hello@yourstudio.com?subject='+subject+'&body='+body;});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.section,.service,.step,.project,.about-band').forEach(el=>{el.classList.add('reveal');observer.observe(el)});document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('leadForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(e.target);
+  function g(k){return String(d.get(k)||'').trim()}
+  var lines=['Hi Kreative Agency! 👋','I would like to enquire about a project.',''];
+  lines.push('*Name:* '+g('name'));
+  lines.push('*Email:* '+g('email'));
+  if(g('business'))lines.push('*Business / brand:* '+g('business'));
+  if(g('service'))lines.push('*Service needed:* '+g('service'));
+  if(g('message'))lines.push('*About the project:* '+g('message'));
+  lines.push('','Looking forward to hearing from you. Thank you!');
+  var url='https://wa.me/918762990118?text='+encodeURIComponent(lines.join('\n'));
+  var note=document.getElementById('formNote');
+  note.textContent='Opening WhatsApp with your enquiry… just press send. ';
+  var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Not opened? Tap here.';a.style.color='#d5ff48';a.style.textDecoration='underline';
+  note.appendChild(a);
+  var t=document.createElement('a');t.href=url;t.target='_blank';t.rel='noopener';t.style.display='none';document.body.appendChild(t);t.click();document.body.removeChild(t);
+});
 </script><script>
 /* nav colour + safety net: if the 3D module hasn't started after 10s (blocked CDN / old browser) the static hero is shown */
 (function(){
@@ -176,6 +229,83 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
   function nav(){bar.classList.toggle('solid',hero.getBoundingClientRect().bottom<90)}
   addEventListener('scroll',nav,{passive:true});addEventListener('resize',nav);nav();
   setTimeout(function(){if(!window.__formHero)root.classList.add('no3d')},10000);
+})();
+</script>
+<script>
+/* ===== scroll sound (synthesised with Web Audio, no audio files needed) =====
+   - soft whoosh that follows how fast you scroll
+   Browsers only allow sound after a first tap / click / key press, so it switches on automatically then. */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext,btn=document.getElementById('sndBtn');
+  var hint=document.getElementById('hudHint');
+  if(hint&&window.matchMedia&&matchMedia('(pointer: coarse)').matches)hint.textContent='Swipe to fly through ↓';
+  if(!AC||!btn){if(btn)btn.style.display='none';return}
+  var ctx=null,master=null,whoosh=null,filt=null,wantOn=true,unlocked=false,vel=0,lastY=window.scrollY,lastT=performance.now(),raf=0,gainNow=0;
+  try{if(localStorage.getItem('kreativeSound')==='off')wantOn=false}catch(e){}
+
+  function paint(){
+    var on=wantOn&&unlocked;
+    btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.setAttribute('aria-label',on?'Mute scroll sound':'Turn scroll sound on');
+  }
+  function build(){
+    if(ctx)return true;
+    try{ctx=new AC()}catch(e){return false}
+    master=ctx.createGain();master.gain.value=wantOn?1:0;master.connect(ctx.destination);
+    var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),ch=buf.getChannelData(0),b0=0,b1=0,b2=0;
+    for(var i=0;i<len;i++){var w=Math.random()*2-1;b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;ch[i]=(b0+b1+b2+w*.1848)*.22}   // pink-ish noise
+    var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+    filt=ctx.createBiquadFilter();filt.type='bandpass';filt.frequency.value=500;filt.Q.value=.7;
+    whoosh=ctx.createGain();whoosh.gain.value=0;
+    src.connect(filt);filt.connect(whoosh);whoosh.connect(master);src.start();
+    return true;
+  }
+  function unlock(){
+    if(!build())return;
+    var p=ctx.resume&&ctx.resume();
+    var done=function(){
+      if(ctx.state==='running'){
+        unlocked=true;paint();
+        ['pointerdown','touchend','click','keydown'].forEach(function(ev){document.removeEventListener(ev,unlock,true)});
+      }
+    };
+    if(p&&p.then)p.then(done,function(){});else done();
+  }
+  ['pointerdown','touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,true)});
+
+  function tick(){
+    raf=0;
+    vel*=.9;
+    var target=(wantOn&&unlocked&&ctx)?Math.min(1,vel/2.2):0;
+    gainNow+=(target-gainNow)*.25;
+    if(ctx&&whoosh){
+      var t=ctx.currentTime;
+      whoosh.gain.setTargetAtTime(Math.pow(gainNow,.8)*.16,t,.05);
+      filt.frequency.setTargetAtTime(260+gainNow*1900,t,.08);
+    }
+    if(vel>.01||gainNow>.01)raf=requestAnimationFrame(tick);
+    else if(whoosh)whoosh.gain.setTargetAtTime(0,ctx.currentTime,.05);
+  }
+  addEventListener('scroll',function(){
+    var now=performance.now(),y=window.scrollY,dt=Math.max(8,now-lastT);
+    var v=Math.abs(y-lastY)/dt;                       // px per ms
+    vel=Math.max(vel*.6,Math.min(6,v));
+    lastY=y;lastT=now;
+    if(!raf&&wantOn&&unlocked)raf=requestAnimationFrame(tick);
+  },{passive:true});
+
+  btn.addEventListener('click',function(){
+    if(!unlocked){unlock();return}                  // first tap only switches the audio on
+    wantOn=!wantOn;
+    try{localStorage.setItem('kreativeSound',wantOn?'on':'off')}catch(e){}
+    if(master)master.gain.setTargetAtTime(wantOn?1:0,ctx.currentTime,.03);
+    paint();
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(!ctx)return;
+    if(document.hidden)ctx.suspend();else if(unlocked)ctx.resume();
+  });
+  paint();
 })();
 </script>
 <script type="module">
